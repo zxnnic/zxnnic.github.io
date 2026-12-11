@@ -3077,8 +3077,22 @@ SUBSECTIONS:
 /* 1. ZONE: SYSTEM: SPLASH PAGE */
 
 .splash {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2em;
+  align-items: start;
   margin: auto;
   max-width: 78em;
+}
+
+.splash-column {
+  min-width: 0;
+}
+
+.splash .splash-column > .module {
+  display: flow-root;
+  float: none;
+  width: 100%;
 }
 
 .splash .module h3 {
@@ -3093,15 +3107,6 @@ SUBSECTIONS:
 
 .splash .link a {
   font-size: 0.583em;
-}
-
-.splash .browse, .splash div.news {
-  width: 36%;
-}
-
-.splash .intro, .splash .social {
-  float: right;
-  width: 60%;
 }
 
 .splash .browse ul, .splash .browse li {
@@ -3120,7 +3125,7 @@ SUBSECTIONS:
 .splash .browse li {
   margin: 0.375em 0;
   padding: 0.375em 0;
-  width: 50%;
+  width: 100%;
 }
 
 .splash .browse li a:before {
@@ -3129,12 +3134,8 @@ SUBSECTIONS:
   padding: 0 0.25em 0 0;
 }
 
-.splash .browse li:nth-of-type(1), .splash .browse li:nth-of-type(2) {
+.splash .browse li:first-child {
   margin-top: 0;
-}
-
-.splash .browse li:nth-of-type(odd) {
-  padding-right: 0.375em;
 }
 
 /* module: favorite tags */
